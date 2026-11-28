@@ -17,4 +17,4 @@ policies:
     kind: custom
     rules: [APPROVE-002]
     match: { base: develop, head: 'e2e/**', authors: [pleberre] }
-    require: { paths: ['e2e/**'], max-files: 2 }
+    require: { paths: ['e2e/**', '.strspc/**'], max-files: 2 }
