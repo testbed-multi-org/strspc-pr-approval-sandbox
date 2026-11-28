@@ -1,0 +1,24 @@
+name: CI
+
+# The caller's workflow_run trigger matches this workflow by NAME, so keep it
+# literally "CI". It only has to give the harness a check to wait for. edited:
+# ci-fail-withdraws retitles an approved PR to make this check fail on the same
+# head.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 10
+      # A title with this marker fails the check. Read from env, never
+      # interpolated: the title is PR-controlled.
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: '[[ "$TITLE" != *"[e2e-ci-fail]"* ]]'
