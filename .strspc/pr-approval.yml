@@ -2,6 +2,12 @@
 version: 1
 realm: github://SteerSpec/strspc-pr-approval@5c350b2a81f1b14d55b707f45359ee6a2b351a7c/rules
 policies:
+  - id: release
+    kind: release
+    rules: [APPROVE-006, MERGE-002]
+    options: { author: pleberre }
+    merge: { enabled: true }
+
   - id: promotion
     kind: promotion
     rules: [APPROVE-005]
