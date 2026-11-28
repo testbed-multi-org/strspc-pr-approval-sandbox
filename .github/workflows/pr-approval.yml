@@ -131,7 +131,7 @@ jobs:
           permission-pull-requests: write
 
       # @v1 tracks the latest v1.x release.
-      - uses: SteerSpec/strspc-pr-approval@ec732682abe3f4e853ae8d3b4a153a444c34dc75
+      - uses: SteerSpec/strspc-pr-approval@70acd656afeae4e304c9a07aa7d041cdaaebe278
         with:
           bot-login: ${{ vars.STRSPC_PR_APPROVAL_BOT_LOGIN }}
           approve-token: ${{ secrets.BOT_TOKEN_SANDBOX }}
