@@ -1,0 +1,16 @@
+name: Downstream
+
+# Stands in for release-please: release-merged waits for a run of this on the
+# merge commit.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  started:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "started by $GITHUB_ACTOR for $GITHUB_SHA"
