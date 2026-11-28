@@ -1,0 +1,29 @@
+name: Token check
+
+# Managed by SteerSpec/strspc-pr-approval e2e/pr-approval/sandbox.sh check-tokens.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: SteerSpec/strspc-pr-approval
+          ref: 3669b8f90c099070ffe0ff589ba2b1cbf8a4a259
+          persist-credentials: false
+      - id: merge-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.TESTBED_APP_ID }}
+          private-key: ${{ secrets.TESTBED_PRIVATE_KEY }}
+          owner: testbed-multi-org
+          repositories: strspc-pr-approval-sandbox
+      - env:
+          BOT_TOKEN_SANDBOX: ${{ secrets.BOT_TOKEN_SANDBOX }}
+          MERGE_TOKEN: ${{ steps.merge-token.outputs.token }}
+        run: e2e/pr-approval/token-check.sh "$GITHUB_REPOSITORY" BOT_TOKEN_SANDBOX@cnslr-bt MERGE_TOKEN+contents
