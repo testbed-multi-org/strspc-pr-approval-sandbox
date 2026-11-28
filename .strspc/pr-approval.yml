@@ -1,0 +1,14 @@
+# Managed by SteerSpec/strspc-pr-approval e2e/pr-approval/sandbox.sh sync.
+version: 1
+realm: github://SteerSpec/strspc-pr-approval@ec732682abe3f4e853ae8d3b4a153a444c34dc75/rules
+policies:
+  - id: promotion
+    kind: promotion
+    rules: [APPROVE-005]
+    match: { head: develop, base: main }
+
+  - id: e2e-change
+    kind: custom
+    rules: [APPROVE-002]
+    match: { base: develop, head: 'e2e/**', authors: [pleberre] }
+    require: { paths: ['e2e/**'], max-files: 2 }
