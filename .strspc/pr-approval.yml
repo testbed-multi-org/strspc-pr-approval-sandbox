@@ -1,6 +1,6 @@
 # Managed by SteerSpec/strspc-pr-approval e2e/pr-approval/sandbox.sh sync.
 version: 1
-realm: github://SteerSpec/strspc-pr-approval@10729560ee01570aa35c95fa6ccea31a68261dfa/rules
+realm: github://SteerSpec/strspc-pr-approval@0f2d53581be65f028e3071fe73beb27a92582a7b/rules
 policies:
   - id: release
     kind: release
