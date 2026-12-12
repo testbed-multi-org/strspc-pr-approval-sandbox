@@ -66,6 +66,8 @@ jobs:
       # Reads the workflow run behind an unfinished `auto-approve` check, to tell
       # strspc-pr-review's job from CI of the same name.
       actions: read
+      # Reads the commit statuses before merging a PR GitHub calls unstable.
+      statuses: read
     # Serialize runs per PR. Sweeps share one group of their own and are never
     # cancelled: a sweep stopped halfway leaves the rest of its PRs for the next
     # tick, and a sweep never cancels a PR's own run.
@@ -135,7 +137,7 @@ jobs:
           permission-pull-requests: write
 
       # @v1 tracks the latest v1.x release.
-      - uses: SteerSpec/strspc-pr-approval@a73b9fabdddbf8c5fe41ffba0c5aaa7a639a6184
+      - uses: SteerSpec/strspc-pr-approval@9d9ac97aef9c83254a490a8cf6c2f3caace98eb7
         with:
           bot-login: ${{ vars.STRSPC_PR_APPROVAL_BOT_LOGIN }}
           approve-token: ${{ secrets.BOT_TOKEN_SANDBOX }}
